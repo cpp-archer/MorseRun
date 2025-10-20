@@ -34,13 +34,13 @@ public class UserChooseWord : MonoBehaviour
     void OnEnable()
     {
         Debug.Log("test");
-        actionClick.action.performed += OnButtonPressed;
+        actionClick.action.started += OnButtonPressed;
     }
 
     void OnDisable()
     {
         Debug.Log("test disable");
-        actionClick.action.performed -= OnButtonPressed;
+        actionClick.action.started -= OnButtonPressed;
     }
 
     IEnumerator WaitForClick()
@@ -59,7 +59,7 @@ public class UserChooseWord : MonoBehaviour
                     Debug.Log("Choix 1");
                     wordDisplay.card2Text.gameObject.SetActive(false);
                     wordDisplay.card3Text.gameObject.SetActive(false);
-                    choosen = true;
+                    //choosen = true;
 
                     break;
 
