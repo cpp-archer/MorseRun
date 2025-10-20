@@ -6,12 +6,12 @@ using UnityEngine.InputSystem;
 public class MorseInputDecoder : MonoBehaviour
 {
     public InputActionReference userInput;
+    public float durationThreshold = 0.4f;
+    public float timeBetweenLetters = 0.2f;
 
     private float pressStartTime;
     private bool isPressed = false;
     private string currentCode = "";
-    private float durationThreshold = 0.4f;
-    private float timeBetweenLetters = 1f;
     private float timeSinceLastPress;
 
     private Dictionary<string, char> morseCodes = new Dictionary<string, char>()
@@ -88,11 +88,6 @@ public class MorseInputDecoder : MonoBehaviour
             Debug.Log("Lettre : " + letter);
 
         currentCode = "";
-    }
-
-    void Start()
-    {
-
     }
 
     void Update()
