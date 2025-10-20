@@ -10,15 +10,13 @@ using TMPro;
 
 public class UserChooseWord : MonoBehaviour
 {
+    [SerializeField] WordDisplay_TMP wordDisplay;
+    //public WordDisplay_TMP wordDisplay; 
 
     public InputActionReference actionClick;
 
     private int clickCount = 0;
 
-    //public textmeshprougui word1;
-    //public textmeshprougui word2;
-    //public textmeshprougui word3;
-    //public textmeshprougui chosenword;
 
     public float timeBetweenClicks = 0.5f;
 
@@ -47,30 +45,46 @@ public class UserChooseWord : MonoBehaviour
     {
         yield return new WaitForSeconds(timeBetweenClicks);//sinon le choix va se faire dès le premiers lciqu, donc faut attendre
 
-        
-            switch (clickCount)
-            {
-                case 1:
-                    //chosenWord = word1.text;
-                    Debug.Log("Choix 1");
+        TMP_Text chosenWord = null;
 
-                    break;
+        if (clickCount == 1)
+        {
 
-                case 2:
-                    //chosenWord = word2.text;
-                    Debug.Log("Choix 2");
+            chosenWord = wordDisplay.card1Text;
+            Debug.Log("Choix 1");
+            wordDisplay.card2Text.gameObject.SetActive(false);
+            wordDisplay.card3Text.gameObject.SetActive(false);
+        }
 
-                    break;
+        else if (clickCount == 2)
+        {
+            chosenWord = wordDisplay.card2Text;
+            Debug.Log("Choix 2");
+            wordDisplay.card1Text.gameObject.SetActive(false);
+            wordDisplay.card3Text.gameObject.SetActive(false);
+        }
+        else if (clickCount == 3)
+        {
+            chosenWord = wordDisplay.card3Text;
+            Debug.Log("Choix 3");
+            wordDisplay.card1Text.gameObject.SetActive(false);
+            wordDisplay.card2Text.gameObject.SetActive(false);
+        }
+        //switch (clickCount)
+        //{
+        //    case 1:
+        //        chosenWord = wordDisplay.card1Text;
+        //        Debug.Log("Choix 1");
+        //        wordDisplay.card2Text.gameObject.SetActive(false);
+        //        wordDisplay.card3Text.gameObject.SetActive(false);
+        //}
 
-                case 3:
-                    //chosenWord = word3.text;
-                    Debug.Log("Choix 3");
-                    break;
-            }
-        
+
+
+        chosenWord.fontSize *= 2;
         clickCount = 0;
     }
-
+    
     private void OnButtonPressed(InputAction.CallbackContext callbackContext)
     {
         clickCount++;
