@@ -52,8 +52,8 @@ public class MorseInputDecoder : MonoBehaviour
 
     void OnDisable()
     {
-        userInput.action.started += OnPressStarted;
-        userInput.action.canceled += OnPressCanceled;
+        userInput.action.started -= OnPressStarted;
+        userInput.action.canceled -= OnPressCanceled;
     }
 
     private void OnPressStarted(InputAction.CallbackContext context)
@@ -99,3 +99,5 @@ public class MorseInputDecoder : MonoBehaviour
             DecodeMorse();
     }
 }
+
+
