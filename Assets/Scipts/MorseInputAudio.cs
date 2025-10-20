@@ -16,8 +16,8 @@ public class MorseInputAudio : MonoBehaviour
 
     void OnDisable()
     {
-        userInput.action.started += OnPressStarted;
-        userInput.action.canceled += OnPressCanceled;
+        userInput.action.started -= OnPressStarted;
+        userInput.action.canceled -= OnPressCanceled;
     }
 
     private void OnPressStarted(InputAction.CallbackContext context)
