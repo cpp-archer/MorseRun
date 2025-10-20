@@ -22,6 +22,8 @@ public class UserChooseWord : MonoBehaviour
 
     private float lastClickTime;
 
+    private bool choosen = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -46,55 +48,65 @@ public class UserChooseWord : MonoBehaviour
         yield return new WaitForSeconds(timeBetweenClicks);//sinon le choix va se faire dès le premiers lciqu, donc faut attendre
 
         TMP_Text chosenWord = null;
-
-        if (clickCount == 1)
+        if (choosen == false)
         {
 
-            chosenWord = wordDisplay.card1Text;
-            Debug.Log("Choix 1");
-            wordDisplay.card2Text.gameObject.SetActive(false);
-            wordDisplay.card3Text.gameObject.SetActive(false);
+            switch (clickCount)
+            {
+                case 1:
+
+                    chosenWord = wordDisplay.card1Text;
+                    Debug.Log("Choix 1");
+                    wordDisplay.card2Text.gameObject.SetActive(false);
+                    wordDisplay.card3Text.gameObject.SetActive(false);
+                    choosen = true;
+
+                    break;
+
+                case 2:
+                    chosenWord = wordDisplay.card2Text;
+                    Debug.Log("Choix 2");
+                    wordDisplay.card1Text.gameObject.SetActive(false);
+                    wordDisplay.card3Text.gameObject.SetActive(false);
+                    choosen = true;
+                    break;
+
+                case 3:
+                    chosenWord = wordDisplay.card3Text;
+                    Debug.Log("Choix 3");
+                    wordDisplay.card1Text.gameObject.SetActive(false);
+                    wordDisplay.card2Text.gameObject.SetActive(false);
+                    choosen = true;
+                    break;
+            }
+
+              if(chosenWord != null)
+                {
+                choosen = true;
+                chosenWord.fontSize *= 2;
+                }
+            
+               
         }
-
-        else if (clickCount == 2)
-        {
-            chosenWord = wordDisplay.card2Text;
-            Debug.Log("Choix 2");
-            wordDisplay.card1Text.gameObject.SetActive(false);
-            wordDisplay.card3Text.gameObject.SetActive(false);
-        }
-        else if (clickCount == 3)
-        {
-            chosenWord = wordDisplay.card3Text;
-            Debug.Log("Choix 3");
-            wordDisplay.card1Text.gameObject.SetActive(false);
-            wordDisplay.card2Text.gameObject.SetActive(false);
-        }
-        //switch (clickCount)
-        //{
-        //    case 1:
-        //        chosenWord = wordDisplay.card1Text;
-        //        Debug.Log("Choix 1");
-        //        wordDisplay.card2Text.gameObject.SetActive(false);
-        //        wordDisplay.card3Text.gameObject.SetActive(false);
-        //}
-
-
-
-        chosenWord.fontSize *= 2;
         clickCount = 0;
     }
     
     private void OnButtonPressed(InputAction.CallbackContext callbackContext)
     {
+
+        if(choosen == false) { 
         clickCount++;
 
+
+        
         Debug.Log("bouton presse");
 
         lastClickTime = Time.time;
+        
 
         StopAllCoroutines();
         StartCoroutine(WaitForClick());
+        }
 
     }
 
