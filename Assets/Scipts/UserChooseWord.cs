@@ -169,6 +169,9 @@ public class UserChooseWord : MonoBehaviour
         {
             wordDisplay.DisplayRandomWords();
         }
+
+        chosenWord = null;
+        choosen = false;
     }
 
     // Update is called once per frame

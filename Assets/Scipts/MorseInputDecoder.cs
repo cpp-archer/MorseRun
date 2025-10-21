@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -23,6 +23,12 @@ public class MorseInputDecoder : MonoBehaviour
 
     public static bool isChoosing = false;
 
+    [SerializeField] private UserChooseWord chosenWord;
+
+    private int nbErrors = 0;
+
+
+    private int currentIndex = 0;
     private Dictionary<string, char> morseCodes = new Dictionary<string, char>()
     {
         {".-", 'A'},
@@ -85,31 +91,89 @@ public class MorseInputDecoder : MonoBehaviour
         if (pressDuration > durationThreshold)
         {
             currentCode += '-';
-            fullCode += '-';
+            //fullCode += '-';
         }
         else
         {
             currentCode += '.';
-            fullCode += '.';
+            //fullCode += '.';
         }
 
         timeSinceLastPress = 0f;
     }
 
-    private void DecodeMorse()
+    //private void DecodeMorse()
+    //{
+    //    if (currentCode == "")
+    //        return;
+
+    //    char letter = morseCodes.TryGetValue(currentCode, out letter) ? letter : '?';
+
+    //    if (letter != '?')
+    //    {
+    //        char expectedLetter = chosenWord.chosenWord.text.ToUpper()[currentIndex];
+
+
+    //        if (expectedLetter == letter)
+    //        {
+    //            fullCode += currentCode + ' ';
+    //            fullText += letter;
+
+    //            morse.text = fullCode;
+    //            text.text = fullText;
+    //            currentIndex++;
+    //        }
+
+
+    //    }
+
+    //    currentCode = "";
+    //}
+
+
+        private void DecodeMorse()
     {
-        if (currentCode == "")
+        if (string.IsNullOrEmpty(currentCode))
             return;
 
-        char letter = morseCodes.TryGetValue(currentCode, out letter) ? letter : '?';
+        char letter;
+        if (!morseCodes.TryGetValue(currentCode, out letter)) letter = '?';
 
-        if (letter != '?')
+        if (chosenWord != null && chosenWord.chosenWord != null && !string.IsNullOrEmpty(chosenWord.chosenWord.text))
         {
-            fullCode += ' ';
-            fullText += letter;
+            string target = chosenWord.chosenWord.text.ToUpper();
 
-            morse.text = fullCode;
-            text.text = fullText;
+            if (currentIndex < target.Length)
+            {
+                char expectedLetter = target[currentIndex];
+
+                if (letter == expectedLetter)
+                {
+                    
+                    fullCode += currentCode + " ";
+                    fullText += letter;
+
+                    morse.text = fullCode;
+                    text.text = fullText;
+
+                    currentIndex++;
+                    Debug.Log($"Correct: '{letter}' correspond à '{expectedLetter}'");
+                }
+                else
+                {
+                    
+                    Debug.LogWarning($" Incorrect: attendu '{expectedLetter}', reçu '{letter}'");
+
+                    nbErrors++;
+                    if (nbErrors >= 3)
+                    {
+                        Debug.Log("3 erreurs ! Réinitialisation du mot.");
+                        chosenWord.ResetChoice();
+                        ResetText();
+                        nbErrors = 0;
+                    }
+                }
+            }
         }
 
         currentCode = "";
@@ -135,6 +199,7 @@ public class MorseInputDecoder : MonoBehaviour
         text.text = "";
         morse.text = "";
         fullCode = "";
+        currentIndex = 0;
     }
 }
 
