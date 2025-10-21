@@ -27,10 +27,23 @@ public class UserChooseWord : MonoBehaviour
 
     public TMP_Text chosenWord = null;
 
+    public bool isChoosingWord = false;
+
+    Vector2 card1InitialPos;
+     Vector2 card2InitialPos;
+     Vector2 card3InitialPos;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Debug.Log("non");
+
+       
+            card1InitialPos = wordDisplay.card1.transform.position;
+            card2InitialPos = wordDisplay.card2.transform.position;
+            card3InitialPos = wordDisplay.card3.transform.position;
+       
+
 
     }
 
@@ -67,10 +80,6 @@ public class UserChooseWord : MonoBehaviour
                     wordDisplay.card3.gameObject.SetActive(false);
                     wordDisplay.card2.gameObject.SetActive(false);
                     wordDisplay.card1.transform.position = wordDisplay.card2.transform.position;
-
-            
-                    choosen = true;
-
 
                     break;
 
@@ -109,7 +118,7 @@ public class UserChooseWord : MonoBehaviour
                 {
                 choosen = true;
 
-                chosenWord.fontSize *= 2;
+                //chosenWord.fontSize *= 2;
                 chosenWord.transform.position = wordDisplay.card2Text.transform.position;
                 //wordDisplay.card2.transform.position = wordDispla
 
@@ -118,21 +127,23 @@ public class UserChooseWord : MonoBehaviour
 
         }
         clickCount = 0;
+        MorseInputDecoder.isChoosing = false;
     }
     
     private void OnButtonPressed(InputAction.CallbackContext callbackContext)
     {
 
-        if(choosen == false) { 
-        clickCount++;
+        if(choosen == false) {
+            MorseInputDecoder.isChoosing = true;
+            clickCount++;
 
-        Debug.Log("bouton presse");
+            Debug.Log("bouton presse");
 
-        lastClickTime = Time.time;
+            lastClickTime = Time.time;
         
 
-        StopAllCoroutines();
-        StartCoroutine(WaitForClick());
+            StopAllCoroutines();
+            StartCoroutine(WaitForClick());
         }
 
     }
@@ -148,6 +159,16 @@ public class UserChooseWord : MonoBehaviour
         wordDisplay.card1Text.gameObject.SetActive(true);
         wordDisplay.card2Text.gameObject.SetActive(true);
         wordDisplay.card3Text.gameObject.SetActive(true);
+
+        wordDisplay.card1.transform.position = card1InitialPos;
+        wordDisplay.card2.transform.position = card2InitialPos;
+        wordDisplay.card3.transform.position = card3InitialPos;
+
+        // rafraîchit les mots sur les 3 cartes après réinitialisation
+        if (wordDisplay != null)
+        {
+            wordDisplay.DisplayRandomWords();
+        }
     }
 
     // Update is called once per frame

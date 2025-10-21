@@ -21,6 +21,8 @@ public class MorseInputDecoder : MonoBehaviour
     public TMP_Text morse;
     public TMP_Text text;
 
+    public static bool isChoosing = false;
+
     private Dictionary<string, char> morseCodes = new Dictionary<string, char>()
     {
         {".-", 'A'},
@@ -68,12 +70,15 @@ public class MorseInputDecoder : MonoBehaviour
 
     private void OnPressStarted(InputAction.CallbackContext context)
     {
+        if (isChoosing) return;
         pressStartTime = Time.time;
+        
         isPressed = true;
     }
 
     private void OnPressCanceled(InputAction.CallbackContext context)
     {
+        if (isChoosing) return;
         float pressDuration = Time.time - pressStartTime;
         isPressed = false;
 

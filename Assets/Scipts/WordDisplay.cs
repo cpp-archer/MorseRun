@@ -48,7 +48,8 @@ public class WordDisplay_TMP : MonoBehaviour
             .ToList();
     }
 
-    void DisplayRandomWords()
+    // rendu public pour permettre de rafraîchir les mots depuis d'autres scripts
+    public void DisplayRandomWords()
     {
         card1Text.text = GetRandomWord(words4);
         card2Text.text = GetRandomWord(words6);
