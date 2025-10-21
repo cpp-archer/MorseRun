@@ -1,21 +1,34 @@
-using UnityEngine;
-using UnityEngine.UI;
+ï»¿using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public class MorseMachineVisualUI : MonoBehaviour
 {
-    [Header("Références des images")]
-    [SerializeField] private GameObject morseBase;     // Image normale
-    [SerializeField] private GameObject morsePressed;  // Image appuyée
+    [Header("RÃ©fÃ©rences des images")]
+    [SerializeField] private GameObject morseBase;
+    [SerializeField] private GameObject morsePressed;
 
-    [Header("Entrée du joueur (même que le MorseInputDecoder)")]
+    [Header("EntrÃ©e du joueur")]
     [SerializeField] private InputActionReference morseInput;
+
+    [Header("Shake")]
+    public float shakeMagnitude = 5f;   // en pixels
+    public float shakeDuration = 0.1f;  // durÃ©e du shake
+
+    private Coroutine pressRoutine;
+    private RectTransform baseRect;
+    private Vector3 baseOriginalPos;
 
     void Start()
     {
-        // S'assurer que l'état initial est correct
-        morseBase.SetActive(true);
-        morsePressed.SetActive(false);
+        if (morseBase != null)
+        {
+            morseBase.SetActive(true);
+            baseRect = morseBase.GetComponent<RectTransform>();
+            if (baseRect != null) baseOriginalPos = baseRect.anchoredPosition;
+        }
+
+        if (morsePressed != null) morsePressed.SetActive(false);
     }
 
     void OnEnable()
@@ -32,13 +45,39 @@ public class MorseMachineVisualUI : MonoBehaviour
 
     private void OnPress(InputAction.CallbackContext ctx)
     {
-        morseBase.SetActive(false);
-        morsePressed.SetActive(true);
+        if (pressRoutine != null) StopCoroutine(pressRoutine);
+        pressRoutine = StartCoroutine(PlayPress(true));
     }
 
     private void OnRelease(InputAction.CallbackContext ctx)
     {
-        morseBase.SetActive(true);
-        morsePressed.SetActive(false);
+        if (pressRoutine != null) StopCoroutine(pressRoutine);
+        pressRoutine = StartCoroutine(PlayPress(false));
+    }
+
+    IEnumerator PlayPress(bool pressed)
+    {
+        if (morseBase == null || morsePressed == null) yield break;
+
+        // Basique â†’ pressÃ©e
+        morseBase.SetActive(!pressed);
+        morsePressed.SetActive(pressed);
+
+        // Shake uniquement sur la base
+        if (pressed && baseRect != null)
+        {
+            float elapsed = 0f;
+            while (elapsed < shakeDuration)
+            {
+                elapsed += Time.deltaTime;
+                float x = Random.Range(-shakeMagnitude, shakeMagnitude);
+                float y = Random.Range(-shakeMagnitude, shakeMagnitude);
+                baseRect.anchoredPosition = baseOriginalPos + new Vector3(x, y, 0);
+                yield return null;
+            }
+            baseRect.anchoredPosition = baseOriginalPos;
+        }
+
+        pressRoutine = null;
     }
 }
