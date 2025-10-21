@@ -148,6 +148,12 @@ public class UserChooseWord : MonoBehaviour
         wordDisplay.card1Text.gameObject.SetActive(true);
         wordDisplay.card2Text.gameObject.SetActive(true);
         wordDisplay.card3Text.gameObject.SetActive(true);
+
+        // rafraîchit les mots sur les 3 cartes après réinitialisation
+        if (wordDisplay != null)
+        {
+            wordDisplay.DisplayRandomWords();
+        }
     }
 
     // Update is called once per frame
