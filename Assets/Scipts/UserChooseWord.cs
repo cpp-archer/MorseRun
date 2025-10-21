@@ -11,6 +11,7 @@ using TMPro;
 public class UserChooseWord : MonoBehaviour
 {
     [SerializeField] WordDisplay_TMP wordDisplay;
+    [SerializeField] WordDisplay_TMP wordDisplayCard;
     //public WordDisplay_TMP wordDisplay; 
 
     public InputActionReference actionClick;
@@ -62,6 +63,7 @@ public class UserChooseWord : MonoBehaviour
                     choosen = true;
                     wordDisplay.card3.gameObject.SetActive(false);
                     wordDisplay.card2.gameObject.SetActive(false);
+                    wordDisplay.card1.transform.position = wordDisplay.card2.transform.position;
 
                     break;
 
@@ -73,6 +75,8 @@ public class UserChooseWord : MonoBehaviour
                     choosen = true;
                     wordDisplay.card1.gameObject.SetActive(false);
                     wordDisplay.card3.gameObject.SetActive(false);
+
+                    wordDisplay.card2.transform.position = wordDisplay.card2.transform.position;
                     break;
 
                 case 3:
@@ -84,6 +88,10 @@ public class UserChooseWord : MonoBehaviour
 
                     wordDisplay.card1.gameObject.SetActive(false);
                     wordDisplay.card2.gameObject.SetActive(false);
+
+                    wordDisplay.card3.transform.position = wordDisplay.card2.transform.position;
+
+
                     break;
             }
 
@@ -91,9 +99,12 @@ public class UserChooseWord : MonoBehaviour
                 {
                 choosen = true;
                 chosenWord.fontSize *= 2;
-                }
-            
-               
+                chosenWord.transform.position = wordDisplay.card2Text.transform.position;
+                //wordDisplay.card2.transform.position = wordDispla
+
+            }
+
+
         }
         clickCount = 0;
     }
@@ -104,7 +115,7 @@ public class UserChooseWord : MonoBehaviour
         if(choosen == false) { 
         clickCount++;
 
-
+            
         
         Debug.Log("bouton presse");
 
