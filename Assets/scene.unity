@@ -243,8 +243,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MorseInputDecoder
   userInput: {fileID: 1781555164194001046, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  durationThreshold: 0.4
-  timeBetweenLetters: 0.2
 --- !u!4 &719419393
 Transform:
   m_ObjectHideFlags: 0
@@ -284,7 +282,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: fc58616b6c19cd34d9f97f2fa23893a5, type: 3}
+  m_Resource: {fileID: 8300000, guid: 9f6d347ad739d6449b4476980e05b1b5, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
