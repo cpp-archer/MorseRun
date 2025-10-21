@@ -25,7 +25,7 @@ public class UserChooseWord : MonoBehaviour
 
     private bool choosen = false;
 
-    private TMP_Text chosenWord = null;
+    public TMP_Text chosenWord = null;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -68,8 +68,7 @@ public class UserChooseWord : MonoBehaviour
                     wordDisplay.card2.gameObject.SetActive(false);
                     wordDisplay.card1.transform.position = wordDisplay.card2.transform.position;
 
-                    wordDisplay.card3.gameObject.SetActive(false);
-                    wordDisplay.card2.gameObject.SetActive(false);
+            
                     choosen = true;
 
 
@@ -99,8 +98,6 @@ public class UserChooseWord : MonoBehaviour
                     wordDisplay.card2.gameObject.SetActive(false);
                     choosen = true;
 
-                    wordDisplay.card1.gameObject.SetActive(false);
-                    wordDisplay.card2.gameObject.SetActive(false);
 
                     wordDisplay.card3.transform.position = wordDisplay.card2.transform.position;
 
@@ -119,12 +116,6 @@ public class UserChooseWord : MonoBehaviour
             }
 
 
-              
-                
-            
-               
-
-
         }
         clickCount = 0;
     }
@@ -135,8 +126,6 @@ public class UserChooseWord : MonoBehaviour
         if(choosen == false) { 
         clickCount++;
 
-            
-        
         Debug.Log("bouton presse");
 
         lastClickTime = Time.time;
@@ -146,6 +135,19 @@ public class UserChooseWord : MonoBehaviour
         StartCoroutine(WaitForClick());
         }
 
+    }
+
+
+    public void ResetChoice()
+    {
+        choosen = false;
+        chosenWord = null;
+        wordDisplay.card1.SetActive(true);
+        wordDisplay.card2.SetActive(true);
+        wordDisplay.card3.SetActive(true);
+        wordDisplay.card1Text.gameObject.SetActive(true);
+        wordDisplay.card2Text.gameObject.SetActive(true);
+        wordDisplay.card3Text.gameObject.SetActive(true);
     }
 
     // Update is called once per frame

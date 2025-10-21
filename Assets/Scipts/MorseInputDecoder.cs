@@ -113,10 +113,22 @@ public class MorseInputDecoder : MonoBehaviour
     void Update()
     {
         if (!isPressed)
+        { 
             timeSinceLastPress += Time.deltaTime;
 
-        if (timeSinceLastPress > timeBetweenLetters)
-            DecodeMorse();
+            if (timeSinceLastPress > timeBetweenLetters)
+            { 
+                DecodeMorse(); 
+            }
+
+        }
+    }
+
+    public void ResetText()
+    {
+        fullText = "";
+        text.text = "";
+        morse.text = "";
     }
 }
 

@@ -964,6 +964,7 @@ GameObject:
   - component: {fileID: 856493076}
   - component: {fileID: 856493080}
   - component: {fileID: 856493081}
+  - component: {fileID: 856493082}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1091,6 +1092,21 @@ MonoBehaviour:
   wordDisplayCard: {fileID: 477780315}
   actionClick: {fileID: 1781555164194001046, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   timeBetweenClicks: 0.5
+  chosenWord: {fileID: 0}
+--- !u!114 &856493082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856493075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dae3c59834fb2944d8ff9b3c2f21b783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Comparison
+  userChosenWord: {fileID: 856493081}
+  morseDecoder: {fileID: 1388262313}
 --- !u!224 &925865798 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8744477178265818701, guid: 681e4a53dc92b254ab0297f4a5e21b44, type: 3}
@@ -1455,7 +1471,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: fc58616b6c19cd34d9f97f2fa23893a5, type: 3}
+  m_Resource: {fileID: 8300000, guid: 9f6d347ad739d6449b4476980e05b1b5, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
