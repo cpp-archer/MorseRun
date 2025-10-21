@@ -11,6 +11,11 @@ public class WordDisplay_TMP : MonoBehaviour
     public TMP_Text card2Text;
     public TMP_Text card3Text;
 
+    public GameObject card1;
+    public GameObject card2;
+    public GameObject card3;
+
+
     private List<string> words4 = new List<string>();
     private List<string> words6 = new List<string>();
     private List<string> words8 = new List<string>();

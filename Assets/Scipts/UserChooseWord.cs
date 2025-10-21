@@ -59,7 +59,9 @@ public class UserChooseWord : MonoBehaviour
                     Debug.Log("Choix 1");
                     wordDisplay.card2Text.gameObject.SetActive(false);
                     wordDisplay.card3Text.gameObject.SetActive(false);
-                    //choosen = true;
+                    choosen = true;
+                    wordDisplay.card3.gameObject.SetActive(false);
+                    wordDisplay.card2.gameObject.SetActive(false);
 
                     break;
 
@@ -69,6 +71,8 @@ public class UserChooseWord : MonoBehaviour
                     wordDisplay.card1Text.gameObject.SetActive(false);
                     wordDisplay.card3Text.gameObject.SetActive(false);
                     choosen = true;
+                    wordDisplay.card1.gameObject.SetActive(false);
+                    wordDisplay.card3.gameObject.SetActive(false);
                     break;
 
                 case 3:
@@ -77,6 +81,9 @@ public class UserChooseWord : MonoBehaviour
                     wordDisplay.card1Text.gameObject.SetActive(false);
                     wordDisplay.card2Text.gameObject.SetActive(false);
                     choosen = true;
+
+                    wordDisplay.card1.gameObject.SetActive(false);
+                    wordDisplay.card2.gameObject.SetActive(false);
                     break;
             }
 
