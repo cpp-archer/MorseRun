@@ -27,6 +27,8 @@ public class UserChooseWord : MonoBehaviour
 
     public TMP_Text chosenWord = null;
 
+    public bool isChoosingWord = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -69,7 +71,7 @@ public class UserChooseWord : MonoBehaviour
                     wordDisplay.card1.transform.position = wordDisplay.card2.transform.position;
 
             
-                    choosen = true;
+                    
 
 
                     break;
@@ -118,21 +120,23 @@ public class UserChooseWord : MonoBehaviour
 
         }
         clickCount = 0;
+        MorseInputDecoder.isChoosing = false;
     }
     
     private void OnButtonPressed(InputAction.CallbackContext callbackContext)
     {
 
-        if(choosen == false) { 
-        clickCount++;
+        if(choosen == false) {
+            MorseInputDecoder.isChoosing = true;
+            clickCount++;
 
-        Debug.Log("bouton presse");
+            Debug.Log("bouton presse");
 
-        lastClickTime = Time.time;
+            lastClickTime = Time.time;
         
 
-        StopAllCoroutines();
-        StartCoroutine(WaitForClick());
+            StopAllCoroutines();
+            StartCoroutine(WaitForClick());
         }
 
     }
