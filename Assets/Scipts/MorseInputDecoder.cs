@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class MorseInputDecoder : MonoBehaviour
 {
@@ -16,6 +17,9 @@ public class MorseInputDecoder : MonoBehaviour
 
     private string fullCode = "";
     private string fullText = "";
+
+    public TMP_Text morse;
+    public TMP_Text text;
 
     private Dictionary<string, char> morseCodes = new Dictionary<string, char>()
     {
@@ -51,6 +55,9 @@ public class MorseInputDecoder : MonoBehaviour
     {
         userInput.action.started += OnPressStarted;
         userInput.action.canceled += OnPressCanceled;
+
+        morse.text = fullCode;
+        text.text = fullText;
     }
 
     void OnDisable()
@@ -95,7 +102,9 @@ public class MorseInputDecoder : MonoBehaviour
         {
             fullCode += ' ';
             fullText += letter;
-            Debug.Log("Code : " + fullCode + "\nTexte : " + fullText);
+
+            morse.text = fullCode;
+            text.text = fullText;
         }
 
         currentCode = "";
