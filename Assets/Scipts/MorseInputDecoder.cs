@@ -153,6 +153,7 @@ public class MorseInputDecoder : MonoBehaviour
         fullText = "";
         text.text = "";
         morse.text = "";
+        fullCode = "";
     }
 }
 
