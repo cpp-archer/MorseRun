@@ -21,6 +21,11 @@ public class MorseInputDecoder : MonoBehaviour
     public TMP_Text morse;
     public TMP_Text text;
 
+    private int currentIndex = 0; 
+
+
+    [SerializeField] private UserChooseWord chosenWord;
+
     public static bool isChoosing = false;
 
     private Dictionary<string, char> morseCodes = new Dictionary<string, char>()
@@ -85,12 +90,12 @@ public class MorseInputDecoder : MonoBehaviour
         if (pressDuration > durationThreshold)
         {
             currentCode += '-';
-            fullCode += '-';
+            //fullCode += '-';
         }
         else
         {
             currentCode += '.';
-            fullCode += '.';
+            //fullCode += '.';
         }
 
         timeSinceLastPress = 0f;
@@ -105,11 +110,25 @@ public class MorseInputDecoder : MonoBehaviour
 
         if (letter != '?')
         {
-            fullCode += ' ';
-            fullText += letter;
 
-            morse.text = fullCode;
-            text.text = fullText;
+
+            char expectedLetter = chosenWord.chosenWord.text.ToUpper()[currentIndex];
+            
+
+            if (expectedLetter == letter)
+            {
+                fullCode += currentCode + " ";
+                //fullCode += ' ';
+                fullText += letter;
+
+                morse.text = fullCode;
+                text.text = fullText;
+                currentIndex++;
+            }
+
+            
+            Debug.LogWarning("Incorrect! Expected '" + expectedLetter + "', but got '" + letter + "'.");
+
         }
 
         currentCode = "";
