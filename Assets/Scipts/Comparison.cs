@@ -9,7 +9,7 @@ public class Comparison : MonoBehaviour
     [SerializeField] private MorseInputDecoder morseDecoder;
 
     private string currentWord;
-    private int currentIndex = 0; //savoir où on en est du mot à taper public char
+    private int currentIndex = 0; //savoir oï¿½ on en est du mot ï¿½ taper public char
     private string lastDecodedText = "";
     //public event Action<char> OnLetterDecoded;
 
