@@ -37,6 +37,8 @@ public class Comparison : MonoBehaviour
         currentIndex = 0;
         lastDecodedText = morseDecoder.text.text;
 
+        int nbErrors = 0;
+        bool tooManyErrors = false;
 
         while (currentIndex < currentWord.Length) 
               {
@@ -55,9 +57,15 @@ public class Comparison : MonoBehaviour
                 else
                 {
                     Debug.LogWarning("Incorrect! Letter " + (currentIndex + 1) + ": Expected '" + expectedLetter + "', but got '" + playerLetter + "'.");
-                    
+                    nbErrors++;
                 }
                 lastDecodedText = morseDecoder.text.text; // Update to the new decoded text
+
+                if (nbErrors >= 3)
+                {
+                    tooManyErrors = true;
+                    break;
+                }
             }
             else
             {
@@ -65,15 +73,20 @@ public class Comparison : MonoBehaviour
             }
 
         }
-        Debug.Log("Word completed successfully! Resetting for new word selection.");
+
+        if (!tooManyErrors)
+        {
+            Debug.Log("Word completed successfully! Resetting for new word selection.");
+        }
+        else
+        {
+            Debug.Log("3 errors! Resetting for new word selection.");
+        }
 
         userChosenWord.ResetChoice();
         morseDecoder.ResetText();
-        Debug.Log("Word completed successfully! Resetting for new word selection.");
         StartCoroutine(WaitForWordSelection());
     }
-   
-     
 }
 
 
