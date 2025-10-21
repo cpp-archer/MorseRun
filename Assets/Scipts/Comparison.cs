@@ -7,6 +7,7 @@ public class Comparison : MonoBehaviour
 
     [SerializeField] private UserChooseWord userChosenWord;
     [SerializeField] private MorseInputDecoder morseDecoder;
+    [SerializeField] private SliderController Slider;
 
     private string currentWord;
     private int currentIndex = 0; //savoir o� on en est du mot � taper public char
@@ -53,6 +54,7 @@ public class Comparison : MonoBehaviour
                 {
                     Debug.Log("Correct! Letter " + (currentIndex + 1) + ": '" + playerLetter + "' matches '" + expectedLetter + "'.");
                     currentIndex++;
+                    Slider.UpdateProgress(2);
                 }
                 else
                 {
@@ -77,6 +79,7 @@ public class Comparison : MonoBehaviour
         if (!tooManyErrors)
         {
             Debug.Log("Word completed successfully! Resetting for new word selection.");
+            Slider.UpdateProgress(currentWord.Length * 2);
         }
         else
         {
