@@ -91,6 +91,7 @@ public class UserChooseWord : MonoBehaviour
         clickCount = 0;
     }
     
+
     private void OnButtonPressed(InputAction.CallbackContext callbackContext)
     {
 
@@ -109,6 +110,24 @@ public class UserChooseWord : MonoBehaviour
         }
 
     }
+
+
+
+
+    public string GetChosenWord()
+    {
+        if (!choosen) return "";
+
+        if (wordDisplay.card1Text.gameObject.activeSelf)
+            return wordDisplay.card1Text.text;
+        if (wordDisplay.card2Text.gameObject.activeSelf)
+            return wordDisplay.card2Text.text;
+        if (wordDisplay.card3Text.gameObject.activeSelf)
+            return wordDisplay.card3Text.text;
+
+        return "";
+    }
+
 
     // Update is called once per frame
     void Update()

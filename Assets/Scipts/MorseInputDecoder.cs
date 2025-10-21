@@ -9,6 +9,8 @@ public class MorseInputDecoder : MonoBehaviour
     public float durationThreshold = 0.4f;
     public float timeBetweenLetters = 0.2f;
 
+    [SerializeField] private WordChecker wordChecker; // ?? on lie le WordChecker ici
+
     private float pressStartTime;
     private bool isPressed = false;
     private string currentCode = "";
@@ -16,31 +18,11 @@ public class MorseInputDecoder : MonoBehaviour
 
     private Dictionary<string, char> morseCodes = new Dictionary<string, char>()
     {
-        {".-", 'A'},
-        {"-...", 'B'},
-        {"-.-.", 'C'},
-        {"-..", 'D'},
-        {".", 'E'},
-        {"..-.", 'F'},
-        {"--.", 'G'},
-        {"....", 'H'},
-        {"..", 'I'},
-        {".---", 'J'},
-        {"-.-", 'K'},
-        {".-..", 'L'},
-        {"--", 'M'},
-        {"-.", 'N'},
-        {"---", 'O'},
-        {".--.", 'P'},
-        {"--.-", 'Q'},
-        {".-.", 'R'},
-        {"...", 'S'},
-        {"-", 'T'},
-        {"..-", 'U'},
-        {"...-", 'V'},
-        {".--", 'W'},
-        {"-..-", 'X'},
-        {"-.--", 'Y'},
+        {".-", 'A'}, {"-...", 'B'}, {"-.-.", 'C'}, {"-..", 'D'}, {".", 'E'},
+        {"..-.", 'F'}, {"--.", 'G'}, {"....", 'H'}, {"..", 'I'}, {".---", 'J'},
+        {"-.-", 'K'}, {".-..", 'L'}, {"--", 'M'}, {"-.", 'N'}, {"---", 'O'},
+        {".--.", 'P'}, {"--.-", 'Q'}, {".-.", 'R'}, {"...", 'S'}, {"-", 'T'},
+        {"..-", 'U'}, {"...-", 'V'}, {".--", 'W'}, {"-..-", 'X'}, {"-.--", 'Y'},
         {"--..", 'Z'}
     };
 
@@ -73,19 +55,20 @@ public class MorseInputDecoder : MonoBehaviour
             currentCode += '.';
 
         timeSinceLastPress = 0f;
-
-        //Debug.Log(currentCode);
     }
 
     private void DecodeMorse()
     {
-        if (currentCode == "")
-            return;
+        if (currentCode == "") return;
 
-        char letter = morseCodes.TryGetValue(currentCode, out letter) ? letter : '?';
-
-        if (letter != '?')
+        if (morseCodes.TryGetValue(currentCode, out char letter))
+        {
             Debug.Log("Lettre : " + letter);
+
+            // ?? Envoi de la lettre décodée au WordChecker
+            if (wordChecker != null)
+                wordChecker.OnMorseLetterDecoded(letter);
+        }
 
         currentCode = "";
     }
@@ -99,5 +82,3 @@ public class MorseInputDecoder : MonoBehaviour
             DecodeMorse();
     }
 }
-
-
