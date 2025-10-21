@@ -25,6 +25,8 @@ public class UserChooseWord : MonoBehaviour
 
     private bool choosen = false;
 
+    private TMP_Text chosenWord = null;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -48,7 +50,7 @@ public class UserChooseWord : MonoBehaviour
     {
         yield return new WaitForSeconds(timeBetweenClicks);//sinon le choix va se faire dès le premiers lciqu, donc faut attendre
 
-        TMP_Text chosenWord = null;
+        //TMP_Text chosenWord = null;
         if (choosen == false)
         {
 
@@ -60,10 +62,16 @@ public class UserChooseWord : MonoBehaviour
                     Debug.Log("Choix 1");
                     wordDisplay.card2Text.gameObject.SetActive(false);
                     wordDisplay.card3Text.gameObject.SetActive(false);
+
                     choosen = true;
                     wordDisplay.card3.gameObject.SetActive(false);
                     wordDisplay.card2.gameObject.SetActive(false);
                     wordDisplay.card1.transform.position = wordDisplay.card2.transform.position;
+
+                    wordDisplay.card3.gameObject.SetActive(false);
+                    wordDisplay.card2.gameObject.SetActive(false);
+                    choosen = true;
+
 
                     break;
 
@@ -76,7 +84,9 @@ public class UserChooseWord : MonoBehaviour
                     wordDisplay.card1.gameObject.SetActive(false);
                     wordDisplay.card3.gameObject.SetActive(false);
 
+
                     wordDisplay.card2.transform.position = wordDisplay.card2.transform.position;
+
                     break;
 
                 case 3:
@@ -84,6 +94,9 @@ public class UserChooseWord : MonoBehaviour
                     Debug.Log("Choix 3");
                     wordDisplay.card1Text.gameObject.SetActive(false);
                     wordDisplay.card2Text.gameObject.SetActive(false);
+
+                    wordDisplay.card1.gameObject.SetActive(false);
+                    wordDisplay.card2.gameObject.SetActive(false);
                     choosen = true;
 
                     wordDisplay.card1.gameObject.SetActive(false);
@@ -98,11 +111,18 @@ public class UserChooseWord : MonoBehaviour
               if(chosenWord != null)
                 {
                 choosen = true;
+
                 chosenWord.fontSize *= 2;
                 chosenWord.transform.position = wordDisplay.card2Text.transform.position;
                 //wordDisplay.card2.transform.position = wordDispla
 
             }
+
+
+              
+                
+            
+               
 
 
         }
