@@ -1455,7 +1455,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 9f6d347ad739d6449b4476980e05b1b5, type: 3}
+  m_Resource: {fileID: 8300000, guid: fc58616b6c19cd34d9f97f2fa23893a5, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -1965,8 +1965,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.77379024, y: 0.06861798}
   m_AnchorMax: {x: 0.96874124, y: 0.5}
-  m_AnchoredPosition: {x: -1, y: -2}
-  m_SizeDelta: {x: 79.08618, y: 121.283295}
+  m_AnchoredPosition: {x: -14.243042, y: 94.395294}
+  m_SizeDelta: {x: 417.1738, y: 749.5706}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2086737573
 MonoBehaviour:
@@ -1988,7 +1988,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 8507888927691838319, guid: 62777e6025ce98d48a42847e9456568c, type: 3}
+  m_Sprite: {fileID: -1463246315172482034, guid: b45269aef024c9c4ca53481dddb17fcd, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
