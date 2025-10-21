@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 444a975a4c875e54cb82e685284c6450
+guid: d66bf1f44c959cd45870bb6d66935412
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -362878649869169039
-    second: "Capture d'\xE9cran 2025-10-20 160745_0"
+      213: -1955448553306655712
+    second: Background_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "Capture d'\xE9cran 2025-10-20 160745_0"
+      name: Background_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1079
-        height: 65
+        width: 1920
+        height: 1080
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 17e89f16acbc6faf0800000000000000
-      internalID: -362878649869169039
+      spriteID: 024fa93b6e9dcd4e0800000000000000
+      internalID: -1955448553306655712
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "Capture d'\xE9cran 2025-10-20 160745_0": -362878649869169039
+      Background_0: -1955448553306655712
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
