@@ -54,7 +54,7 @@ public class Comparison : MonoBehaviour
                 {
                     Debug.Log("Correct! Letter " + (currentIndex + 1) + ": '" + playerLetter + "' matches '" + expectedLetter + "'.");
                     currentIndex++;
-                    Slider.UpdateProgress(2);
+                    Slider.UpdateProgress(1);
                 }
                 else
                 {
@@ -79,7 +79,7 @@ public class Comparison : MonoBehaviour
         if (!tooManyErrors)
         {
             Debug.Log("Word completed successfully! Resetting for new word selection.");
-            Slider.UpdateProgress(currentWord.Length * 2);
+            Slider.UpdateProgress(currentWord.Length);
         }
         else
         {

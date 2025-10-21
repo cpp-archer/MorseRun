@@ -6,10 +6,10 @@ public class SliderController : MonoBehaviour
     int progress = 0 ;
     public Slider slider;
     
-    public void OnSliderChanged(float value)
-    {
-        valueText.text = "slider value :" + value.ToString();
-    }
+    //public void OnSliderChanged(float value)
+    //{
+    //    valueText.text = "slider value :" + value.ToString();
+    //}
 
 
     public void UpdateProgress(int value)
