@@ -12,9 +12,9 @@ public class SliderController : MonoBehaviour
     }
 
 
-    public void UpdateProgress()
+    public void UpdateProgress(int value)
     {
-        progress++;
+        progress += value;
         slider.value = progress;
     }
 }

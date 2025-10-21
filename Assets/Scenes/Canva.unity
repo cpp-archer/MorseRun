@@ -1312,6 +1312,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Comparison
   userChosenWord: {fileID: 856493081}
   morseDecoder: {fileID: 1388262313}
+  Slider: {fileID: 1287830379}
 --- !u!224 &925865798 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8744477178265818701, guid: 681e4a53dc92b254ab0297f4a5e21b44, type: 3}
@@ -1566,10 +1567,22 @@ PrefabInstance:
       value: -60
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1019672288678960220, guid: 681e4a53dc92b254ab0297f4a5e21b44, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 681e4a53dc92b254ab0297f4a5e21b44, type: 3}
+--- !u!114 &1287830379 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5906100645630372098, guid: 681e4a53dc92b254ab0297f4a5e21b44, type: 3}
+  m_PrefabInstance: {fileID: 1287830378}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 782cba6d2dff0b94c8cb6d0167a17162, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SliderController
 --- !u!1 &1290115988
 GameObject:
   m_ObjectHideFlags: 0
