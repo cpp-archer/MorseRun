@@ -1153,6 +1153,8 @@ MonoBehaviour:
   morseBase: {fileID: 298047623}
   morsePressed: {fileID: 231004199}
   morseInput: {fileID: 1781555164194001046, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  shakeMagnitude: 5
+  shakeDuration: 0.1
 --- !u!1 &856493075
 GameObject:
   m_ObjectHideFlags: 0
@@ -1250,9 +1252,9 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 744227719}
   - {fileID: 1702845198}
   - {fileID: 2086737572}
-  - {fileID: 744227719}
   - {fileID: 925865798}
   - {fileID: 606432053}
   - {fileID: 1290115989}
@@ -1298,6 +1300,10 @@ MonoBehaviour:
   timeBetweenClicks: 0.5
   chosenWord: {fileID: 0}
   isChoosingWord: 0
+  selectMoveDuration: 0.25
+  selectScaleDuration: 0.18
+  hideScaleDuration: 0.18
+  resetDuration: 0.25
 --- !u!114 &856493082
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1566,7 +1572,9 @@ PrefabInstance:
       value: -60
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 2292098674858068674, guid: 681e4a53dc92b254ab0297f4a5e21b44, type: 3}
+    - {fileID: 1019672288678960220, guid: 681e4a53dc92b254ab0297f4a5e21b44, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 681e4a53dc92b254ab0297f4a5e21b44, type: 3}
@@ -1676,7 +1684,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 9f6d347ad739d6449b4476980e05b1b5, type: 3}
+  m_Resource: {fileID: 8300000, guid: fc58616b6c19cd34d9f97f2fa23893a5, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
